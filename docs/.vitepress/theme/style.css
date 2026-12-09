@@ -1,0 +1,290 @@
+/* =========================================================
+   astroschen.github.io 主题样式
+   想换风格，改这一份文件基本就够了
+   ========================================================= */
+
+/* ---------- 1. 全局变量：强调色、字体 ---------- */
+
+:root {
+  /* 强调色（橙色）。想换成蓝色/绿色，改这四个值即可 */
+  --vp-c-brand-1: #c2410c;
+  --vp-c-brand-2: #9a3412;
+  --vp-c-brand-3: #c2410c;
+  --vp-c-brand-soft: rgba(194, 65, 12, 0.12);
+
+  /* 中文优先的系统字体栈，不依赖外部字体文件 */
+  --vp-font-family-base:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #fb923c;
+  --vp-c-brand-2: #fdba74;
+  --vp-c-brand-3: #c2410c;
+  --vp-c-brand-soft: rgba(251, 146, 60, 0.14);
+}
+
+/* ---------- 2. 正文排版 ---------- */
+
+.vp-doc p {
+  line-height: 1.75;
+}
+
+/* ---------- 3. 首页：作品 / 文章两个区块 ---------- */
+
+.home-sections {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 8px 24px 72px;
+}
+
+.home-section + .home-section {
+  margin-top: 56px;
+}
+
+.home-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.home-section__head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.home-section__head a {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.home-section__head a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+/* ---------- 4. 作品卡片 ---------- */
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background-color: var(--vp-c-bg);
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.work-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+.work-card__title,
+.vp-doc .work-card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.work-card__title a {
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.work-card__title a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.work-card__icon {
+  font-size: 20px;
+}
+
+.work-card__desc,
+.vp-doc .work-card__desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+/* 「在线体验 / 源码」始终贴在卡片底部 */
+.vp-doc .work-card__links,
+.work-card__links {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 14px;
+}
+
+.work-card__links a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.work-card__links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 5. 标签 ---------- */
+
+/* 列表项之间的间距统一由容器的 gap / 条目的 padding 控制，
+   要盖掉正文样式里的 `.vp-doc li + li { margin-top: 8px }` */
+.tag-list > li,
+.tag-filter > li,
+.post-list > li,
+.vp-doc .tag-list > li,
+.vp-doc .tag-filter > li,
+.vp-doc .post-list > li {
+  margin-top: 0;
+}
+
+.tag-list,
+.vp-doc .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+  background-color: var(--vp-c-bg-soft);
+}
+
+button.tag {
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+button.tag:hover {
+  color: var(--vp-c-brand-1);
+}
+
+button.tag.is-active {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+.tag-filter,
+.vp-doc .tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 6. 文章列表 ---------- */
+
+.post-group + .post-group {
+  margin-top: 32px;
+}
+
+.post-group__year,
+.vp-doc .post-group__year {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+}
+
+.post-list,
+.vp-doc .post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-item,
+.vp-doc .post-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.post-item:last-child {
+  border-bottom: none;
+}
+
+.post-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.post-item__title,
+.vp-doc .post-item__title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.post-item__title:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.post-item__date {
+  flex: none;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-item__summary,
+.vp-doc .post-item__summary {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 640px) {
+  .post-item__head {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* ---------- 7. 空状态 ---------- */
+
+.empty-hint,
+.vp-doc .empty-hint {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}

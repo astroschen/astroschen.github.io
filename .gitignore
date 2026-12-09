@@ -1,6 +1,12 @@
 node_modules
-# vscode
-.history
+
+# 构建产物
 dist/
+docs/.vitepress/dist
+docs/.vitepress/cache
+
+# 编辑器与工具的临时目录
+.history
 .temp/
 .cache/
+.omc/
