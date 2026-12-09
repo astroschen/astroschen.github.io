@@ -16,10 +16,10 @@ tagline: 'A café under the starry sky'
 # 主页背景图片是否撑满
 heroFullScreen: true
 projects:
-  - icon: project
-    name: 项目名称
-    desc: 项目详细描述
-    link: https://你的项目链接
+  - icon: mdi:tennis
+    name: 网球裁判记分
+    desc: 单打双打 · 多赛制 · 逐分统计 · 离线可用
+    link: https://astroschen.github.io/tennis-referee/
 
   - icon: link
     name: 链接名称

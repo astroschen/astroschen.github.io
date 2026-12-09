@@ -13,5 +13,6 @@ export const zhNavbar = navbar([
       {text: "threejs", icon: "geometry", link: "threejs/"},
       {text: "cesiumjs", icon: "network", link: "cesiumjs/"},
     ],
-  }
+  },
+  { text: "网球", icon: "mdi:tennis", link: "https://astroschen.github.io/tennis-referee/" },
 ]);
