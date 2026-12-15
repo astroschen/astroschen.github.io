@@ -18,4 +18,5 @@ title: 关于
 
 - GitHub：<https://github.com/astroschen>
 - B 站：<https://space.bilibili.com/6572920>
+- 小红书：<https://www.xiaohongshu.com/user/profile/5d9593660000000001009cf6>
 - 邮箱：<jtar@qq.com>
